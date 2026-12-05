@@ -193,7 +193,7 @@ def main():
             note = fmt(e[9])
             if note:
                 desc.append("   → " + note)
-        titre = ("✅ " if fait else "") + "Muscu · " + TITRES.get(seance, seance)
+        titre = ("✅ " if fait else "❌ " if d < today else "") + "Muscu · " + TITRES.get(seance, seance)
         uid = f"{date}-{seance.replace(' ', '')}@muscu-calendrier"
         lines += vevent(uid, debut_seance(d), duree, titre, desc, now)
 
@@ -236,7 +236,7 @@ def main():
             duree_course = float(str(fait).replace(",", ".")) if fait_txt else prevu_n
         except ValueError:
             duree_course = prevu_n
-        titre = ("✅ " if fait_txt else "") + f"Footing · {fmt(prevu)} min"
+        titre = ("✅ " if fait_txt else "❌ " if d < today else "") + f"Footing · {fmt(prevu)} min"
         uid = f"{d.isoformat()}-Footing@muscu-calendrier"
         lines += vevent(uid, debut_seance(d), int(duree_course) + 10, titre, desc, now)
 
