@@ -197,26 +197,48 @@ def main():
         uid = f"{date}-{seance.replace(' ', '')}@muscu-calendrier"
         lines += vevent(uid, debut_seance(d), duree, titre, desc, now)
 
-    # Footings : mardi et samedi (+ mercredi les semaines à 3 footings), sur les semaines du tableau
-    dern_sem = max((s["sem"] for s in seances.values()), default=0)
-    for sem in range(1, dern_sem + 1):
-        if sem not in FOOTING:
-            continue
-        mins, consigne = FOOTING[sem]
-        lundi = DEBUT_PROGRAMME + datetime.timedelta(days=7 * (sem - 1))
-        jours = [(1, ""), (5, " (ou repos si fatigué)")]
-        if sem in TROIS_FOOTINGS:
-            jours.append((2, " (3e footing, optionnel)"))
-        for decalage, precision in jours:
-            d = lundi + datetime.timedelta(days=decalage)
-            desc = [f"Semaine {sem}{precision}", "",
-                    f"Course : {consigne}.",
-                    "Allure facile : tu dois pouvoir parler en courant.",
-                    "5 min de marche rapide avant, 5 min de marche + étirements légers après.",
-                    "Ajoute ~150-250 kcal à ta journée."]
-            titre = "Footing · " + consigne.split(" à ")[0].split(" en ")[0]
-            uid = f"{d.isoformat()}-Footing@muscu-calendrier"
-            lines += vevent(uid, debut_seance(d), mins + 10, titre, desc, now)
+    # Footings : onglet « Footing » (footing.json) ; à défaut, planning par défaut mardi/samedi
+    fichier = ROOT / "footing.json"
+    footings = []
+    if fichier.exists():
+        for r in json.loads(fichier.read_text(encoding="utf-8")):
+            r = (list(r) + [None] * 7)[:7]
+            if r[1] and r[2] not in (None, ""):
+                footings.append(r)
+    else:
+        dern_sem = max((s["sem"] for s in seances.values()), default=0)
+        for sem in range(1, dern_sem + 1):
+            if sem not in FOOTING:
+                continue
+            lundi = DEBUT_PROGRAMME + datetime.timedelta(days=7 * (sem - 1))
+            jours = [(1, None), (5, "Ou repos si fatigué")] + ([(2, "3e footing, optionnel")] if sem in TROIS_FOOTINGS else [])
+            for dec, note in jours:
+                footings.append([sem, (lundi + datetime.timedelta(days=dec)).isoformat(), FOOTING[sem][0], None, None, None, note])
+    for sem, date, prevu, fait, dist, ressenti, note in footings:
+        d = datetime.date.fromisoformat(date)
+        prevu_n = float(re.findall(r"\d+(?:[.,]\d+)?", str(prevu))[0].replace(",", ".")) if re.findall(r"\d+", str(prevu)) else 30
+        fait_txt = fmt(fait)
+        desc = [f"Semaine {fmt(sem) or '?'}", "", f"Course prévue : {fmt(prevu)} min à allure facile (tu dois pouvoir parler en courant).",
+                "5 min de marche rapide avant, 5 min de marche + étirements légers après.",
+                "Ajoute ~150-250 kcal à ta journée."]
+        if fmt(note):
+            desc.append("→ " + fmt(note))
+        if fait_txt:
+            bilan = f"Fait : {fait_txt} min"
+            if fmt(dist):
+                bilan += f" · {fmt(dist)} km"
+            if fmt(ressenti):
+                bilan += f" · ressenti : {fmt(ressenti)}"
+            desc.insert(1, bilan)
+        elif d < today:
+            desc.insert(1, "Footing non fait.")
+        try:
+            duree_course = float(str(fait).replace(",", ".")) if fait_txt else prevu_n
+        except ValueError:
+            duree_course = prevu_n
+        titre = ("✅ " if fait_txt else "") + f"Footing · {fmt(prevu)} min"
+        uid = f"{d.isoformat()}-Footing@muscu-calendrier"
+        lines += vevent(uid, debut_seance(d), int(duree_course) + 10, titre, desc, now)
 
     lines.append("END:VCALENDAR")
     (ROOT / "muscu.ics").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8", newline="")
