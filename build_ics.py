@@ -86,6 +86,7 @@ def fold(line):
 
 # Lieu : Basic-Fit Puilboreau (La Rochelle)
 LAT, LON = 46.185, -1.115
+TRAJET_MIN = 40  # trajet jusqu'au Basic-Fit (séances de muscu seulement)
 DEBUT_PROGRAMME = datetime.date(2026, 11, 30)  # lundi de la semaine 1
 
 # Footing (onglet « Planning 10 sem. ») : minutes de course par semaine
@@ -142,13 +143,21 @@ def duree_muscu(exos, sem):
     return int(math.ceil(total / 5) * 5)
 
 
-def vevent(uid, debut, duree_min, titre, desc, now):
+def vevent(uid, debut, duree_min, titre, desc, now, trajet_min=0, alerte_avant_min=0):
+    """trajet_min : temps de trajet affiché par Calendrier iOS (propriété Apple).
+    alerte_avant_min : notification X minutes avant le début (0 = au début)."""
     fin = debut + datetime.timedelta(minutes=duree_min)
     z = "%Y%m%dT%H%M%SZ"
-    return ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{now}", f"LAST-MODIFIED:{now}",
-            f"DTSTART:{debut.strftime(z)}", f"DTEND:{fin.strftime(z)}",
-            fold("SUMMARY:" + esc(titre)), fold("DESCRIPTION:" + esc("\n".join(desc))),
-            "END:VEVENT"]
+    ev = ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{now}", f"LAST-MODIFIED:{now}",
+          f"DTSTART:{debut.strftime(z)}", f"DTEND:{fin.strftime(z)}",
+          fold("SUMMARY:" + esc(titre)), fold("DESCRIPTION:" + esc("\n".join(desc)))]
+    if trajet_min:
+        ev.append(f"X-APPLE-TRAVEL-DURATION;VALUE=DURATION:PT{trajet_min}M")
+    ev += ["BEGIN:VALARM", "ACTION:DISPLAY",
+           fold("DESCRIPTION:" + esc(("C'est l'heure de partir : " if alerte_avant_min else "C'est parti : ") + titre)),
+           f"TRIGGER:-PT{alerte_avant_min}M" if alerte_avant_min else "TRIGGER:PT0M",
+           "END:VALARM", "END:VEVENT"]
+    return ev
 
 
 def main():
@@ -195,7 +204,7 @@ def main():
                 desc.append("   → " + note)
         titre = ("✅ " if fait else "❌ " if d < today else "") + "Muscu · " + TITRES.get(seance, seance)
         uid = f"{date}-{seance.replace(' ', '')}@muscu-calendrier"
-        lines += vevent(uid, debut_seance(d), duree, titre, desc, now)
+        lines += vevent(uid, debut_seance(d), duree, titre, desc, now, trajet_min=TRAJET_MIN, alerte_avant_min=TRAJET_MIN)
 
     # Footings : onglet « Footing » (footing.json) ; à défaut, planning par défaut mardi/samedi
     fichier = ROOT / "footing.json"
