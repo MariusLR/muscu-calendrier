@@ -4,7 +4,7 @@
 suivi.json : liste de lignes [sem, date "AAAA-MM-JJ", séance, exercice, charge, s1, s2, s3, s4, notes]
 Aucune dépendance externe (stdlib uniquement).
 """
-import json, re, datetime, pathlib
+import json, re, math, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 
@@ -84,6 +84,73 @@ def fold(line):
     return "\r\n ".join(out)
 
 
+# Lieu : Basic-Fit Puilboreau (La Rochelle)
+LAT, LON = 46.185, -1.115
+DEBUT_PROGRAMME = datetime.date(2026, 11, 30)  # lundi de la semaine 1
+
+# Footing (onglet « Planning 10 sem. ») : minutes de course par semaine
+FOOTING = {1: (20, "20 min en alternant 2 min de course / 1 min de marche"),
+           2: (25, "25 min à allure facile"), 3: (30, "25-30 min à allure facile"),
+           4: (30, "30 min à allure facile"), 5: (30, "30 min à allure facile"),
+           6: (30, "30 min à allure facile"), 7: (35, "30-35 min à allure facile"),
+           8: (30, "30 min à allure facile"), 9: (25, "20-30 min à allure facile (semaine de décharge)"),
+           10: (30, "30 min à allure facile")}
+TROIS_FOOTINGS = {5, 6, 7, 10}
+
+
+def lever_soleil_utc(d):
+    """Heure de lever du soleil (UTC) à LAT/LON, algorithme NOAA simplifié (précision ~1-2 min)."""
+    n = d.timetuple().tm_yday
+    g = 2 * math.pi / 365 * (n - 1)
+    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g)
+                    - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    decl = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+            + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    lat = math.radians(LAT)
+    ha = math.degrees(math.acos(math.cos(math.radians(90.833)) / (math.cos(lat) * math.cos(decl))
+                                - math.tan(lat) * math.tan(decl)))
+    minutes = 720 - 4 * (LON + ha) - eqt
+    return datetime.datetime.combine(d, datetime.time(0), datetime.timezone.utc) + datetime.timedelta(minutes=minutes)
+
+
+def debut_seance(d):
+    """1 h après le lever du soleil, arrondi au quart d'heure supérieur."""
+    t = lever_soleil_utc(d) + datetime.timedelta(hours=1)
+    reste = (15 - t.minute % 15) % 15
+    return (t + datetime.timedelta(minutes=reste)).replace(second=0, microsecond=0)
+
+
+def minutes_repos(txt):
+    if not txt:
+        return 1.5
+    nums = [float(x) for x in re.findall(r"\d+", txt)]
+    if "-" in txt and len(nums) >= 2:
+        return (nums[0] + nums[1]) / 2
+    if len(nums) >= 2:
+        return nums[0] + nums[1] / 60
+    return nums[0]
+
+
+def duree_muscu(exos, sem):
+    """Échauffement 10 min + pour chaque exo : séries × 45 s + repos entre séries + 2 min de changement."""
+    total = 10.0
+    for e in exos:
+        nom = re.sub(r"\s*\([^)]*\)\s*$", "", e[3])
+        n = series(nom, sem) or 3
+        unilat = "unilatéral" in nom or "Fentes" in nom
+        total += n * 0.75 * (2 if unilat else 1) + (n - 1) * minutes_repos(PROGRAMME.get(nom, (0, None))[1]) + 2
+    return int(math.ceil(total / 5) * 5)
+
+
+def vevent(uid, debut, duree_min, titre, desc, now):
+    fin = debut + datetime.timedelta(minutes=duree_min)
+    z = "%Y%m%dT%H%M%SZ"
+    return ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{now}", f"LAST-MODIFIED:{now}",
+            f"DTSTART:{debut.strftime(z)}", f"DTEND:{fin.strftime(z)}",
+            fold("SUMMARY:" + esc(titre)), fold("DESCRIPTION:" + esc("\n".join(desc))),
+            "END:VEVENT"]
+
+
 def main():
     rows = json.loads((ROOT / "suivi.json").read_text(encoding="utf-8"))
     seances = {}
@@ -95,21 +162,23 @@ def main():
         seances.setdefault((date, seance), {"sem": int(sem or 0), "exos": []})["exos"].append(r)
 
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    today = datetime.date.today()
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//King//Muscu//FR", "CALSCALE:GREGORIAN",
              "METHOD:PUBLISH", "X-WR-CALNAME:Muscu", "X-WR-TIMEZONE:Europe/Paris",
              "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
+
+    # Séances de musculation
     for (date, seance), s in sorted(seances.items()):
         d = datetime.date.fromisoformat(date)
         fait = any(any(fmt(x) for x in e[5:9]) for e in s["exos"])
-        passe = d < datetime.date.today()
-        desc = [f"Semaine {s['sem']}"]
-        if passe and not fait:
+        duree = duree_muscu(s["exos"], s["sem"])
+        desc = [f"Semaine {s['sem']} · durée estimée {duree} min (échauffement compris)"]
+        if d < today and not fait:
             desc.append("Séance non faite.")
         desc.append("")
         for i, e in enumerate(s["exos"], 1):
-            nom_complet = e[3]
-            m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", nom_complet)
-            nom, fourchette = (m.group(1), m.group(2)) if m else (nom_complet, "?")
+            m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", e[3])
+            nom, fourchette = (m.group(1), m.group(2)) if m else (e[3], "?")
             n = series(nom, s["sem"])
             repos = PROGRAMME.get(nom, (None, None))[1]
             charge = fmt(e[4])
@@ -126,11 +195,29 @@ def main():
                 desc.append("   → " + note)
         titre = ("✅ " if fait else "") + "Muscu · " + TITRES.get(seance, seance)
         uid = f"{date}-{seance.replace(' ', '')}@muscu-calendrier"
-        lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{now}", f"LAST-MODIFIED:{now}",
-                  f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}",
-                  f"DTEND;VALUE=DATE:{(d + datetime.timedelta(days=1)).strftime('%Y%m%d')}",
-                  fold("SUMMARY:" + esc(titre)), fold("DESCRIPTION:" + esc("\n".join(desc))),
-                  "TRANSP:TRANSPARENT", "END:VEVENT"]
+        lines += vevent(uid, debut_seance(d), duree, titre, desc, now)
+
+    # Footings : mardi et samedi (+ mercredi les semaines à 3 footings), sur les semaines du tableau
+    dern_sem = max((s["sem"] for s in seances.values()), default=0)
+    for sem in range(1, dern_sem + 1):
+        if sem not in FOOTING:
+            continue
+        mins, consigne = FOOTING[sem]
+        lundi = DEBUT_PROGRAMME + datetime.timedelta(days=7 * (sem - 1))
+        jours = [(1, ""), (5, " (ou repos si fatigué)")]
+        if sem in TROIS_FOOTINGS:
+            jours.append((2, " (3e footing, optionnel)"))
+        for decalage, precision in jours:
+            d = lundi + datetime.timedelta(days=decalage)
+            desc = [f"Semaine {sem}{precision}", "",
+                    f"Course : {consigne}.",
+                    "Allure facile : tu dois pouvoir parler en courant.",
+                    "5 min de marche rapide avant, 5 min de marche + étirements légers après.",
+                    "Ajoute ~150-250 kcal à ta journée."]
+            titre = "Footing · " + consigne.split(" à ")[0].split(" en ")[0]
+            uid = f"{d.isoformat()}-Footing@muscu-calendrier"
+            lines += vevent(uid, debut_seance(d), mins + 10, titre, desc, now)
+
     lines.append("END:VCALENDAR")
     (ROOT / "muscu.ics").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8", newline="")
 
