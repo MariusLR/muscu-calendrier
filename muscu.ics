@@ -1,0 +1,387 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//King//Muscu//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Muscu
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:2026-11-30-HautA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:✅ Muscu · Haut A (pecs\, dos\, épaules\, bras)
+DESCRIPTION:Semaine 1\n\n1. Développé incliné haltères : 2 × 6-10 reps
+  · 14 kg · repos 2-3 min\n   Fait : 12 / 12 / 6\n2. Tirage vertical pris
+ e neutre : 2 × 8-12 reps · 32 kg · repos 2 min\n   Fait : 12 / 12 / 12\
+ n3. Rowing poitrine appuyée : 2 × 8-12 reps · 10*2 kg · repos 2 min\n 
+   Fait : 12 / 10 / 8\n4. Développé couché machine : 2 × 8-12 reps · 1
+ 0*2 kg · repos 2 min\n   Fait : 12 / 12 / 12\n5. Élévations latérales 
+ poulie : 2 × 12-20 reps · 4\,5 kg · repos 1 min 30\n   Fait : 11r11l / 
+ 11r7l / 8r8l\n6. Curl incliné haltères : 2 × 10-15 reps · 8 kg · repo
+ s 1 min 30\n   Fait : 12 / 5 / 3\n7. Extension triceps corde : 2 × 10-15 
+ reps · 18 kg · repos 1 min 30\n   Fait : 12 / 12 / 10\n   → me cause p
+ arfois une gene au coude
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-BasA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Muscu · Bas A (jambes\, fessiers)
+DESCRIPTION:Semaine 1\nSéance non faite.\n\n1. Squat Smith / hack squat : 
+ 2 × 6-10 reps · charge à trouver · repos 3 min\n2. Soulevé de terre r
+ oumain haltères : 2 × 8-12 reps · charge à trouver · repos 2-3 min\n3
+ . Leg curl assis : 2 × 10-15 reps · charge à trouver · repos 1 min 30\
+ n4. Fentes bulgares : 2 × 8-12/jambe reps · charge à trouver · repos 2
+  min\n5. Mollets debout : 2 × 10-15 reps · charge à trouver · repos 1 
+ min 30\n6. Crunch poulie : 2 × 10-15 reps · charge à trouver · repos 1
+  min
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-HautB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:✅ Muscu · Haut B (épaules\, dos\, pecs\, bras)
+DESCRIPTION:Semaine 1\n\n1. Développé épaules machine : 2 × 6-10 reps 
+ · 23 kg · repos 2-3 min\n   Fait : 12 / 7 / 6\n2. Tirage vertical unilat
+ éral : 2 × 10-12 reps · 32+2.3 kg · repos 1 min 30\n   Fait : 12 / 12 
+ / 12\n3. Rowing assis poulie : 2 × 8-12 reps · 32 kg · repos 2 min\n   
+ Fait : 12 / 12 / 11\n4. Écarté pecs poulie / pec deck : 2 × 10-15 reps 
+ · 32 kg · repos 1 min 30\n   Fait : 12 / 12 / 12\n5. Oiseau machine : 2 
+ × 12-20 reps · 32 kg · repos 1 min 30\n   Fait : 12 / 12 / 8\n6. Élév
+ ations latérales haltères : 2 × 12-20 reps · 8 kg · repos 1 min\n   F
+ ait : 12 / 9 / 8\n7. Curl marteau : 2 × 10-15 reps · 8 kg · repos 1 min
+  30\n   Fait : 12l12r / 11l11r / 8l8r\n8. Extension triceps unilatérale :
+  2 × 12-15 reps · 9 kg · repos 1 min 30\n   Fait : 12r12l / 12r8l / 12r
+ 4l\n   → la difference entre les deux vras est tres probablement due a u
+ ne maivaise execution
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-06-BasB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Muscu · Bas B (jambes\, avant-bras)
+DESCRIPTION:Semaine 1\n\n1. Presse à cuisses : 2 × 8-12 reps · charge à
+  trouver · repos 2-3 min\n2. Hyperextensions 45° : 2 × 10-15 reps · ch
+ arge à trouver · repos 1 min 30\n3. Leg extension : 2 × 10-15 reps · c
+ harge à trouver · repos 1 min 30\n4. Leg curl allongé : 2 × 10-15 reps
+  · charge à trouver · repos 1 min 30\n5. Mollets assis : 2 × 12-20 rep
+ s · charge à trouver · repos 1 min\n6. Relevés de genoux : 2 × 10-15 
+ reps · charge à trouver · repos 1 min\n7. Curl inversé poulie : 2 × 1
+ 2-15 reps · charge à trouver · repos 1 min
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-07-HautA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Muscu · Haut A (pecs\, dos\, épaules\, bras)
+DESCRIPTION:Semaine 2\n\n1. Développé incliné haltères : 3 × 6-10 reps
+  · 16 kg · repos 2-3 min\n   → Objectif : 6-10 reps. 12 reps la semain
+ e dernière → charge montée.\n2. Tirage vertical prise neutre : 3 × 8-
+ 12 reps · 32+2.3+2.3 kg · repos 2 min\n   → Le cran juste au-dessus de
+  32. 12/12/12 = haut de fourchette atteint.\n3. Rowing poitrine appuyée :
+  3 × 8-12 reps · 10*2 kg · repos 2 min\n   → Même charge : vise 12 r
+ eps sur les 3 séries (12/10/8 la semaine dernière).\n4. Développé couc
+ hé machine : 2 × 8-12 reps · (10+2\,5)*2 kg · repos 2 min\n   → +2\,
+ 5 kg par côté. 12/12/12 = haut de fourchette atteint.\n5. Élévations l
+ atérales poulie : 3 × 12-20 reps · ≤4\,5 kg · repos 1 min 30\n   →
+  Cran en dessous de 4\,5 si possible (sinon 4\,5). Objectif ≥ 12 reps. C
+ ommence par le bras gauche\, fais le même nombre au droit.\n6. Curl incli
+ né haltères : 2 × 10-15 reps · 6 kg · repos 1 min 30\n   → 8 kg tro
+ p lourd (12/5/3). Repos 2 min\, objectif 10-15 reps sur les 2 séries.\n7.
+  Extension triceps corde : 2 × 10-15 reps · 18 kg · repos 1 min 30\n   
+ → Même charge\, vise 13+ reps. Si la gêne au coude revient : poignée 
+ simple\, 1 bras (comme vendredi).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-10-BasA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Muscu · Bas A (jambes\, fessiers)
+DESCRIPTION:Semaine 2\n\n1. Squat Smith / hack squat : 3 × 6-10 reps · ch
+ arge à trouver · repos 3 min\n2. Soulevé de terre roumain haltères : 3
+  × 8-12 reps · charge à trouver · repos 2-3 min\n3. Leg curl assis : 3
+  × 10-15 reps · charge à trouver · repos 1 min 30\n4. Fentes bulgares 
+ : 2 × 8-12/jambe reps · charge à trouver · repos 2 min\n5. Mollets deb
+ out : 3 × 10-15 reps · charge à trouver · repos 1 min 30\n6. Crunch po
+ ulie : 3 × 10-15 reps · charge à trouver · repos 1 min\n7. Shrugs halt
+ ères : 2 × 10-15 reps · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-HautB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Muscu · Haut B (épaules\, dos\, pecs\, bras)
+DESCRIPTION:Semaine 2\n\n1. Développé épaules machine : 3 × 6-10 reps 
+ · 23 kg · repos 2-3 min\n   → Même charge. 12/7/6 = grosse chute : re
+ pos 2-3 min entre les séries\, objectif 6-10 reps sur les 3.\n2. Tirage v
+ ertical unilatéral : 3 × 10-12 reps · 32+2.3+2.3 kg · repos 1 min 30\n
+    → 12/12/12 = haut de fourchette (10-12) atteint → un cran de plus.\
+ n3. Rowing assis poulie : 3 × 8-12 reps · 32 kg · repos 2 min\n   → M
+ ême charge\, vise 12/12/12 (12/12/11 la semaine dernière).\n4. Écarté 
+ pecs poulie / pec deck : 3 × 10-15 reps · 32 kg · repos 1 min 30\n   
+ → Même charge : la fourchette va jusqu'à 15\, vise 13-15 reps avant de
+  monter.\n5. Oiseau machine : 3 × 12-20 reps · 32 kg · repos 1 min 30\n
+    → Même charge\, vise 12+ sur les 3 séries (12/12/8). Repos 1 min 30
+  minimum.\n6. Élévations latérales haltères : 3 × 12-20 reps · 6 kg 
+ · repos 1 min\n   → 8 kg trop lourd : 12/9/8 alors que la fourchette co
+ mmence à 12. Vise 12-20 reps.\n7. Curl marteau : 2 × 10-15 reps · 8 kg 
+ · repos 1 min 30\n   → Même charge\, vise 12 reps sur les 3 séries de
+ s deux côtés.\n8. Extension triceps unilatérale : 2 × 12-15 reps · 9 
+ kg · repos 1 min 30\n   → Même charge. Commence par le bras gauche (12
+ /8/4) et fais le même nombre au droit. Si le gauche refait moins de 10\, 
+ baisse d'un cran.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-13-BasB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Muscu · Bas B (jambes\, avant-bras)
+DESCRIPTION:Semaine 2\n\n1. Presse à cuisses : 3 × 8-12 reps · charge à
+  trouver · repos 2-3 min\n2. Hyperextensions 45° : 3 × 10-15 reps · ch
+ arge à trouver · repos 1 min 30\n3. Leg extension : 3 × 10-15 reps · c
+ harge à trouver · repos 1 min 30\n4. Leg curl allongé : 3 × 10-15 reps
+  · charge à trouver · repos 1 min 30\n5. Mollets assis : 3 × 12-20 rep
+ s · charge à trouver · repos 1 min\n6. Relevés de genoux : 3 × 10-15 
+ reps · charge à trouver · repos 1 min\n7. Curl inversé poulie : 2 × 1
+ 2-15 reps · charge à trouver · repos 1 min
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-14-HautA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Muscu · Haut A (pecs\, dos\, épaules\, bras)
+DESCRIPTION:Semaine 3\n\n1. Développé incliné haltères : 3 × 6-10 reps
+  · charge à trouver · repos 2-3 min\n2. Tirage vertical prise neutre : 
+ 3 × 8-12 reps · charge à trouver · repos 2 min\n3. Rowing poitrine app
+ uyée : 3 × 8-12 reps · charge à trouver · repos 2 min\n4. Développé
+  couché machine : 2 × 8-12 reps · charge à trouver · repos 2 min\n5. 
+ Élévations latérales poulie : 3 × 12-20 reps · charge à trouver · r
+ epos 1 min 30\n6. Curl incliné haltères : 2 × 10-15 reps · charge à t
+ rouver · repos 1 min 30\n7. Extension triceps corde : 2 × 10-15 reps · 
+ charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-BasA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Muscu · Bas A (jambes\, fessiers)
+DESCRIPTION:Semaine 3\n\n1. Squat Smith / hack squat : 3 × 6-10 reps · ch
+ arge à trouver · repos 3 min\n2. Soulevé de terre roumain haltères : 3
+  × 8-12 reps · charge à trouver · repos 2-3 min\n3. Leg curl assis : 3
+  × 10-15 reps · charge à trouver · repos 1 min 30\n4. Fentes bulgares 
+ : 2 × 8-12/jambe reps · charge à trouver · repos 2 min\n5. Mollets deb
+ out : 3 × 10-15 reps · charge à trouver · repos 1 min 30\n6. Crunch po
+ ulie : 3 × 10-15 reps · charge à trouver · repos 1 min\n7. Shrugs halt
+ ères : 2 × 10-15 reps · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18-HautB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Muscu · Haut B (épaules\, dos\, pecs\, bras)
+DESCRIPTION:Semaine 3\n\n1. Développé épaules machine : 3 × 6-10 reps 
+ · charge à trouver · repos 2-3 min\n2. Tirage vertical unilatéral : 3 
+ × 10-12 reps · charge à trouver · repos 1 min 30\n3. Rowing assis poul
+ ie : 3 × 8-12 reps · charge à trouver · repos 2 min\n4. Écarté pecs 
+ poulie / pec deck : 3 × 10-15 reps · charge à trouver · repos 1 min 30
+ \n5. Oiseau machine : 3 × 12-20 reps · charge à trouver · repos 1 min 
+ 30\n6. Élévations latérales haltères : 3 × 12-20 reps · charge à tr
+ ouver · repos 1 min\n7. Curl marteau : 2 × 10-15 reps · charge à trouv
+ er · repos 1 min 30\n8. Extension triceps unilatérale : 2 × 12-15 reps 
+ · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-BasB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Muscu · Bas B (jambes\, avant-bras)
+DESCRIPTION:Semaine 3\n\n1. Presse à cuisses : 3 × 8-12 reps · charge à
+  trouver · repos 2-3 min\n2. Hyperextensions 45° : 3 × 10-15 reps · ch
+ arge à trouver · repos 1 min 30\n3. Leg extension : 3 × 10-15 reps · c
+ harge à trouver · repos 1 min 30\n4. Leg curl allongé : 3 × 10-15 reps
+  · charge à trouver · repos 1 min 30\n5. Mollets assis : 3 × 12-20 rep
+ s · charge à trouver · repos 1 min\n6. Relevés de genoux : 3 × 10-15 
+ reps · charge à trouver · repos 1 min\n7. Curl inversé poulie : 2 × 1
+ 2-15 reps · charge à trouver · repos 1 min
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-21-HautA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Muscu · Haut A (pecs\, dos\, épaules\, bras)
+DESCRIPTION:Semaine 4\n\n1. Développé incliné haltères : 3 × 6-10 reps
+  · charge à trouver · repos 2-3 min\n2. Tirage vertical prise neutre : 
+ 3 × 8-12 reps · charge à trouver · repos 2 min\n3. Rowing poitrine app
+ uyée : 3 × 8-12 reps · charge à trouver · repos 2 min\n4. Développé
+  couché machine : 2 × 8-12 reps · charge à trouver · repos 2 min\n5. 
+ Élévations latérales poulie : 3 × 12-20 reps · charge à trouver · r
+ epos 1 min 30\n6. Curl incliné haltères : 2 × 10-15 reps · charge à t
+ rouver · repos 1 min 30\n7. Extension triceps corde : 2 × 10-15 reps · 
+ charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-24-BasA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Muscu · Bas A (jambes\, fessiers)
+DESCRIPTION:Semaine 4\n\n1. Squat Smith / hack squat : 3 × 6-10 reps · ch
+ arge à trouver · repos 3 min\n2. Soulevé de terre roumain haltères : 3
+  × 8-12 reps · charge à trouver · repos 2-3 min\n3. Leg curl assis : 3
+  × 10-15 reps · charge à trouver · repos 1 min 30\n4. Fentes bulgares 
+ : 2 × 8-12/jambe reps · charge à trouver · repos 2 min\n5. Mollets deb
+ out : 3 × 10-15 reps · charge à trouver · repos 1 min 30\n6. Crunch po
+ ulie : 3 × 10-15 reps · charge à trouver · repos 1 min\n7. Shrugs halt
+ ères : 2 × 10-15 reps · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-25-HautB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Muscu · Haut B (épaules\, dos\, pecs\, bras)
+DESCRIPTION:Semaine 4\n\n1. Développé épaules machine : 3 × 6-10 reps 
+ · charge à trouver · repos 2-3 min\n2. Tirage vertical unilatéral : 3 
+ × 10-12 reps · charge à trouver · repos 1 min 30\n3. Rowing assis poul
+ ie : 3 × 8-12 reps · charge à trouver · repos 2 min\n4. Écarté pecs 
+ poulie / pec deck : 3 × 10-15 reps · charge à trouver · repos 1 min 30
+ \n5. Oiseau machine : 3 × 12-20 reps · charge à trouver · repos 1 min 
+ 30\n6. Élévations latérales haltères : 3 × 12-20 reps · charge à tr
+ ouver · repos 1 min\n7. Curl marteau : 2 × 10-15 reps · charge à trouv
+ er · repos 1 min 30\n8. Extension triceps unilatérale : 2 × 12-15 reps 
+ · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-BasB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Muscu · Bas B (jambes\, avant-bras)
+DESCRIPTION:Semaine 4\n\n1. Presse à cuisses : 3 × 8-12 reps · charge à
+  trouver · repos 2-3 min\n2. Hyperextensions 45° : 3 × 10-15 reps · ch
+ arge à trouver · repos 1 min 30\n3. Leg extension : 3 × 10-15 reps · c
+ harge à trouver · repos 1 min 30\n4. Leg curl allongé : 3 × 10-15 reps
+  · charge à trouver · repos 1 min 30\n5. Mollets assis : 3 × 12-20 rep
+ s · charge à trouver · repos 1 min\n6. Relevés de genoux : 3 × 10-15 
+ reps · charge à trouver · repos 1 min\n7. Curl inversé poulie : 2 × 1
+ 2-15 reps · charge à trouver · repos 1 min
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-HautA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Muscu · Haut A (pecs\, dos\, épaules\, bras)
+DESCRIPTION:Semaine 5\n\n1. Développé incliné haltères : 4 × 6-10 reps
+  · charge à trouver · repos 2-3 min\n2. Tirage vertical prise neutre : 
+ 3 × 8-12 reps · charge à trouver · repos 2 min\n3. Rowing poitrine app
+ uyée : 3 × 8-12 reps · charge à trouver · repos 2 min\n4. Développé
+  couché machine : 2 × 8-12 reps · charge à trouver · repos 2 min\n5. 
+ Élévations latérales poulie : 4 × 12-20 reps · charge à trouver · r
+ epos 1 min 30\n6. Curl incliné haltères : 2 × 10-15 reps · charge à t
+ rouver · repos 1 min 30\n7. Extension triceps corde : 2 × 10-15 reps · 
+ charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-BasA@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Muscu · Bas A (jambes\, fessiers)
+DESCRIPTION:Semaine 5\n\n1. Squat Smith / hack squat : 3 × 6-10 reps · ch
+ arge à trouver · repos 3 min\n2. Soulevé de terre roumain haltères : 3
+  × 8-12 reps · charge à trouver · repos 2-3 min\n3. Leg curl assis : 3
+  × 10-15 reps · charge à trouver · repos 1 min 30\n4. Fentes bulgares 
+ : 2 × 8-12/jambe reps · charge à trouver · repos 2 min\n5. Mollets deb
+ out : 3 × 10-15 reps · charge à trouver · repos 1 min 30\n6. Crunch po
+ ulie : 3 × 10-15 reps · charge à trouver · repos 1 min\n7. Shrugs halt
+ ères : 2 × 10-15 reps · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-HautB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Muscu · Haut B (épaules\, dos\, pecs\, bras)
+DESCRIPTION:Semaine 5\n\n1. Développé épaules machine : 3 × 6-10 reps 
+ · charge à trouver · repos 2-3 min\n2. Tirage vertical unilatéral : 3 
+ × 10-12 reps · charge à trouver · repos 1 min 30\n3. Rowing assis poul
+ ie : 3 × 8-12 reps · charge à trouver · repos 2 min\n4. Écarté pecs 
+ poulie / pec deck : 4 × 10-15 reps · charge à trouver · repos 1 min 30
+ \n5. Oiseau machine : 3 × 12-20 reps · charge à trouver · repos 1 min 
+ 30\n6. Élévations latérales haltères : 4 × 12-20 reps · charge à tr
+ ouver · repos 1 min\n7. Curl marteau : 2 × 10-15 reps · charge à trouv
+ er · repos 1 min 30\n8. Extension triceps unilatérale : 2 × 12-15 reps 
+ · charge à trouver · repos 1 min 30
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-BasB@muscu-calendrier
+DTSTAMP:20261205T022709Z
+LAST-MODIFIED:20261205T022709Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Muscu · Bas B (jambes\, avant-bras)
+DESCRIPTION:Semaine 5\n\n1. Presse à cuisses : 3 × 8-12 reps · charge à
+  trouver · repos 2-3 min\n2. Hyperextensions 45° : 3 × 10-15 reps · ch
+ arge à trouver · repos 1 min 30\n3. Leg extension : 3 × 10-15 reps · c
+ harge à trouver · repos 1 min 30\n4. Leg curl allongé : 3 × 10-15 reps
+  · charge à trouver · repos 1 min 30\n5. Mollets assis : 3 × 12-20 rep
+ s · charge à trouver · repos 1 min\n6. Relevés de genoux : 3 × 10-15 
+ reps · charge à trouver · repos 1 min\n7. Curl inversé poulie : 2 × 1
+ 2-15 reps · charge à trouver · repos 1 min
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
